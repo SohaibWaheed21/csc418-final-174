@@ -16,6 +16,10 @@ public class App {
     private static final Calculator CALC = new Calculator();
     private static final Map<String, AtomicLong> REQUESTS = new TreeMap<>();
 
+    static int calculateScore(int x) {
+    return 5 * x + 5;
+}
+
     public static void main(String[] args) throws IOException {
         String regNo = System.getenv().getOrDefault("REG_NO", "unknown");
         HttpServer server = HttpServer.create(new InetSocketAddress(8080), 0);
@@ -45,7 +49,7 @@ public class App {
         }
 
         int x = Integer.parseInt(value);
-        int result = 5 * x + 5;
+        int result = calculateScore(x);
 
         send(ex, "/score", 200, result + "\n");
 
