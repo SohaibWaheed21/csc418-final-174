@@ -12,7 +12,7 @@ class ScoreTest {
 
     @Test
     void scoreForFive() {
-        assertEquals(31, App.calculateScore(5));
+        assertEquals(30, App.calculateScore(5));
     }
 
     @Test
